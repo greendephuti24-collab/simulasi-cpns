@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi CPNS — Latihan TWK, TIU, TKP</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6fb; color: #1f2937; line-height: 1.6; }
+  header { background: #1e3a8a; color: #fff; padding: 28px 16px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+  header p { margin: 0; opacity: .92; }
+  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px; margin: 14px 0; }
+  h2 { margin-top: 0; color: #1e3a8a; }
+  h3 { color: #1e3a8a; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  th, td { border: 1px solid #d1d5db; padding: 8px; text-align: left; font-size: .95rem; }
+  th { background: #eff6ff; }
+  .note { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px; font-size: .95rem; }
+  .warn { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 8px; padding: 12px; font-size: .95rem; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .materi { border: 1px solid #dbeafe; border-radius: 12px; padding: 16px; background: #fff; }
+  .materi h3 { margin-top: 0; }
+  button { cursor: pointer; border: none; border-radius: 8px; padding: 11px 16px; font-size: 1rem; }
+  .btn-primary { background: #1e3a8a; color: #fff; width: 100%; margin-top: 8px; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary { background: #e5e7eb; color: #111827; }
+  .btn-secondary:hover { background: #d1d5db; }
+  .btn-ghost { background: transparent; color: #1e3a8a; border: 1px solid #93c5fd; }
+  .hidden { display: none; }
+  .topbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+  .timer { font-weight: 700; font-size: 1.2rem; color: #b91c1c; }
+  .timer.off { color: #6b7280; font-weight: 600; font-size: 1rem; }
+  .progress { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+  .progress > div { height: 100%; background: #1e3a8a; width: 0%; }
+  .opt { display: block; width: 100%; text-align: left; background: #f9fafb; border: 2px solid #d1d5db; color: #111827; padding: 12px; margin: 8px 0; border-radius: 10px; }
+  .opt:hover { border-color: #60a5fa; }
+  .opt.selected { background: #dbeafe; border-color: #1e3a8a; }
+  .opt.correct { background: #dcfce7; border-color: #16a34a; }
+  .opt.wrong { background: #fee2e2; border-color: #dc2626; }
+  .navrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .navrow button { flex: 1; min-width: 110px; }
+  .qnums { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  .qnum { width: 38px; height: 38px; padding: 0; border-radius: 8px; background: #fff; border: 1px solid #9ca3af; color: #111827; }
+  .qnum.answered { background: #dbeafe; border-color: #1e3a8a; }
+  .qnum.current { background: #1e3a8a; color: #fff; }
+  .scorebar { height: 14px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin: 6px 0 12px; }
+  .scorebar > div { height: 100%; background: #16a34a; }
+  .review { border-top: 1px solid #e5e7eb; padding: 14px 0; }
+  .review p { margin: 6px 0; }
+  .badge { display: inline-block; background: #dcfce7; color: #166534; border-radius: 999px; padding: 2px 10px; font-size: .85rem; font-weight: 700; }
+  .badge.low { background: #fee2e2; color: #991b1b; }
+  label.check { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+  footer { text-align: center; color: #6b7280; font-size: .9rem; padding: 20px 10px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Simulasi CPNS</h1>
+  <p>Latihan per materi: TWK &middot; TIU &middot; TKP — SKD CPNS 2026</p>
+</header>
+<main>
+
+<!-- BERANDA -->
+<section id="home">
+  <div class="card">
+    <h2>Format SKD CPNS 2026</h2>
+    <p>Acuan: <strong>KepmenPANRB Nomor 674 Tahun 2026</strong>. Seleksi Kompetensi Dasar (SKD) memakai sistem CAT BKN.</p>
+    <table>
+      <tr><th>Materi</th><th>Jumlah Soal</th><th>Nilai Maksimal</th><th>Passing Grade (Formasi Umum)</th></tr>
+      <tr><td>Tes Wawasan Kebangsaan (TWK)</td><td>30 soal</td><td>150</td><td>65</td></tr>
+      <tr><td>Tes Intelegensia Umum (TIU)</td><td>35 soal</td><td>175</td><td>80</td></tr>
+      <tr><td>Tes Karakteristik Pribadi (TKP)</td><td>45 soal</td><td>225</td><td>166</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>110 soal</strong></td><td><strong>550</strong></td><td><strong>—</strong></td></tr>
+    </table>
+    <p><strong>Waktu pengerjaan:</strong> 100 menit untuk peserta umum.</p>
+    <p><strong>Penilaian:</strong> TWK dan TIU — jawaban benar = 5, salah / kosong = 0. TKP — setiap pilihan jawaban berbobot 1 sampai 5.</p>
+    <div class="note">Soal-soal di aplikasi ini adalah <strong>soal latihan orisinal</strong> dengan pola yang sama, <strong>bukan soal resmi BKN</strong>. Cocok untuk latihan dan pengenalan format ujian.</div>
+  </div>
+
+  <div class="card">
+    <h2>Pilih Materi Latihan</h2>
+    <label class="check"><input type="checkbox" id="useTimer"> Aktifkan timer 30 menit per sesi latihan (opsional)</label>
+    <div class="grid">
+      <div class="materi">
+        <h3>TWK</h3>
+        <p>Tes Wawasan Kebangsaan: Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, Bahasa Indonesia, dan sejarah kebangsaan.</p>
+        <p><strong>10 soal</strong> &middot; maks. 50 poin</p>
+        <button class="btn-primary" onclick="startSession('TWK')">Mulai Latihan TWK</button>
+      </div>
+      <div class="materi">
+        <h3>TIU</h3>
+        <p>Tes Intelegensia Umum: penalaran verbal, numerik, dan logika.</p>
+        <p><strong>10 soal</strong> &middot; maks. 50 poin</p>
+        <button class="btn-primary" onclick="startSession('TIU')">Mulai Latihan TIU</button>
+      </div>
+      <div class="materi">
+        <h3>TKP</h3>
+        <p>Tes Karakteristik Pribadi: pelayanan publik, kerja sama, budaya kerja, teknologi informasi, dan profesionalisme.</p>
+        <p><strong>10 soal</strong> &middot; maks. 50 poin</p>
+        <button class="btn-primary" onclick="startSession('TKP')">Mulai Latihan TKP</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cara Penilaian di Latihan Ini</h2>
+    <ul>
+      <li><strong>TWK / TIU:</strong> benar = 5, salah atau kosong = 0. Nilai maksimal per materi 50.</li>
+      <li><strong>TKP:</strong> setiap pilihan berbobot 1–5. Nilai maksimal per materi 50.</li>
+    </ul>
+    <div class="warn"><strong>Penting — patokan skala mini bukan passing grade resmi:</strong> untuk latihan 10 soal ini dipakai patokan perkiraan TWK &ge; 25, TIU &ge; 25, dan TKP &ge; 37 sebagai gambaran saja. <strong>Passing grade resmi (TWK 65, TIU 80, TKP 166) hanya berlaku untuk paket penuh 110 soal</strong>, jadi jangan menganggap patokan mini ini sebagai ambang kelulusan resmi.</div>
+  </div>
+</section>
+
+<!-- LATIHAN -->
+<section id="practice" class="hidden">
+  <div class="card">
+    <div class="topbar">
+      <div><strong id="practiceTitle">Latihan</strong><br><span id="practiceSub"></span></div>
+      <div id="timerBox" class="timer off">Tanpa timer</div>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="qnums" id="qnums"></div>
+    <h3 id="qText"></h3>
+    <div id="options"></div>
+    <div class="navrow">
+      <button class="btn-secondary" onclick="prevQ()">&#8592; Sebelumnya</button>
+      <button class="btn-secondary" onclick="nextQ()">Berikutnya &#8594;</button>
+      <button class="btn-primary" onclick="finishSession()">Selesai &amp; Lihat Hasil</button>
+    </div>
+    <p><button class="btn-ghost" onclick="backHome()">Batalkan latihan</button></p>
+  </div>
+</section>
+
+<!-- HASIL -->
+<section id="result" class="hidden">
+  <div class="card">
+    <h2>Hasil Latihan <span id="resultMateri"></span></h2>
+    <p id="resultSummary"></p>
+    <div class="scorebar"><div id="scoreFill"></div></div>
+    <p id="resultVerdict"></p>
+    <div class="warn"><strong>Catatan:</strong> patokan mini di atas hanya perkiraan untuk latihan 10 soal. Passing grade resmi TWK 65, TIU 80, dan TKP 166 hanya berlaku untuk paket penuh 110 soal SKD.</div>
+    <div class="navrow">
+      <button class="btn-primary" onclick="retrySession()">Ulangi Latihan Ini</button>
+      <button class="btn-secondary" onclick="backHome()">Kembali ke Beranda</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Review Jawaban &amp; Pembahasan</h2>
+    <div id="reviewList"></div>
+  </div>
+</section>
+
+</main>
+<footer>Simulasi CPNS — versi statis untuk GitHub Pages. Soal latihan orisinal, bukan soal resmi BKN.</footer>
+
+<script>
+const QUESTIONS = {
+TWK: [
+{q:"Sila pertama Pancasila adalah Ketuhanan Yang Maha Esa. Sikap berikut yang paling sesuai dengan sila tersebut adalah …",options:["Menghormati teman yang berbeda agama saat beribadah","Memaksakan keyakinan sendiri kepada orang lain","Mengejek cara beribadah agama lain","Melarang orang lain beribadah di lingkungannya","Menganggap hanya agamanya yang benar"],answer:0,explanation:"Sila pertama menuntut toleransi dan penghormatan terhadap keyakinan orang lain."},
+{q:"Menurut UUD NRI Tahun 1945 Pasal 1 ayat (1), Indonesia adalah negara kesatuan yang berbentuk …",options:["Kerajaan","Republik","Federasi","Kesultanan","Persemakmuran"],answer:1,explanation:"Pasal 1 ayat (1) UUD 1945: Negara Indonesia ialah negara kesatuan yang berbentuk Republik."},
+{q:"Semboyan Bhinneka Tunggal Ika bermakna …",options:["Berbeda-beda tetapi tetap satu","Satu suku satu bahasa","Semua daerah harus sama","Persatuan tanpa perbedaan","Satu agama untuk semua"],answer:0,explanation:"Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua, dasar persatuan dalam keberagaman."},
+{q:"Sikap yang paling tepat untuk menjaga keutuhan NKRI adalah …",options:["Mendukung gerakan yang memisahkan diri dari Indonesia","Menolak segala bentuk separatisme dan menjaga persatuan","Mengutamakan kepentingan daerah di atas kepentingan bangsa","Membatasi pergaulan antarsuku","Menyebarkan berita yang memecah belah"],answer:1,explanation:"Menjaga NKRI berarti menolak separatisme dan merawat persatuan bangsa."},
+{q:"Kedudukan Bahasa Indonesia sebagai bahasa negara ditegaskan dalam UUD NRI Tahun 1945 Pasal …",options:["Pasal 32","Pasal 33","Pasal 36","Pasal 34","Pasal 35"],answer:2,explanation:"Pasal 36 UUD 1945 menegaskan Bahasa Indonesia sebagai bahasa negara."},
+{q:"Proklamasi Kemerdekaan Indonesia dibacakan pada tanggal …",options:["20 Mei 1908","28 Oktober 1928","17 Agustus 1945","1 Juni 1945","10 November 1945"],answer:2,explanation:"Proklamasi dibacakan Soekarno-Hatta pada 17 Agustus 1945."},
+{q:"Sila keempat Pancasila, Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan, paling tampak dalam perilaku …",options:["Mengambil keputusan sendiri tanpa mendengar orang lain","Bermusyawarah untuk mencapai mufakat","Memaksakan pendapat mayoritas tanpa diskusi","Menghindari rapat dan diskusi","Memilih pemimpin dengan cara undian"],answer:1,explanation:"Sila keempat mengutamakan musyawarah untuk mufakat."},
+{q:"Hak warga negara untuk memperoleh pendidikan diatur dalam UUD NRI Tahun 1945 Pasal …",options:["Pasal 27 ayat (1)","Pasal 28","Pasal 30","Pasal 31","Pasal 29"],answer:3,explanation:"Pasal 31 UUD 1945 mengatur hak setiap warga negara untuk mendapat pendidikan."},
+{q:"Wawasan Nusantara menekankan bahwa wilayah Indonesia adalah …",options:["Terpisah-pisah menurut pulau","Satu kesatuan politik, ekonomi, sosial, dan budaya","Milik daerah masing-masing","Hanya daratan, bukan lautan","Terbagi menurut suku"],answer:1,explanation:"Wawasan Nusantara memandang kepulauan Indonesia sebagai satu kesatuan yang utuh."},
+{q:"Sila kelima Pancasila, Keadilan Sosial bagi Seluruh Rakyat Indonesia, diwujudkan antara lain dengan …",options:["Menimbun bantuan untuk kelompok sendiri","Membagikan bantuan secara adil tanpa membedakan golongan","Memberi bantuan hanya kepada kerabat","Menolak membayar pajak","Mengutamakan yang kaya dalam pelayanan"],answer:1,explanation:"Keadilan sosial berarti perlakuan adil dan pemerataan bagi seluruh rakyat."}
+],
+TIU: [
+{q:"Sinonim kata 'lestari' adalah …",options:["Punah","Abadi","Sesaat","Rusak","Hilang"],answer:1,explanation:"Lestari berarti tetap ada dan tidak berubah, sinonimnya abadi."},
+{q:"Antonim kata 'majemuk' adalah …",options:["Beragam","Banyak","Tunggal","Campuran","Ragam"],answer:2,explanation:"Majemuk berarti terdiri dari banyak unsur; lawannya tunggal."},
+{q:"Buku : Membaca = Sepeda : …",options:["Jalan","Roda","Mengayuh","Ban","Rantai"],answer:2,explanation:"Buku digunakan dengan membaca, sepeda digunakan dengan mengayuh."},
+{q:"Perhatikan deret: 2, 6, 12, 20, 30, … Bilangan berikutnya adalah …",options:["36","40","42","44","48"],answer:2,explanation:"Selisihnya 4, 6, 8, 10, lalu 12 — jadi 30 + 12 = 42."},
+{q:"15% dari 240 adalah …",options:["24","30","36","40","48"],answer:2,explanation:"15/100 × 240 = 36."},
+{q:"Semua pegawai bagian tata usaha wajib mengikuti apel pagi. Andi adalah pegawai bagian tata usaha. Maka …",options:["Andi boleh tidak mengikuti apel","Andi wajib mengikuti apel pagi","Andi hanya apel bila sempat","Apel hanya untuk pimpinan","Tidak dapat disimpulkan"],answer:1,explanation:"Andi termasuk kelompok yang wajib apel, jadi ia wajib mengikuti apel pagi."},
+{q:"Manakah kata yang tidak sekelompok dengan yang lain?",options:["Meja","Kursi","Lemari","Piring","Ranjang"],answer:3,explanation:"Piring adalah peralatan makan, sedangkan lainnya perabot rumah berbahan kayu."},
+{q:"Jika 5 pekerja dapat menyelesaikan suatu pekerjaan dalam 20 hari, maka 10 pekerja dengan kecepatan sama menyelesaikannya dalam …",options:["5 hari","8 hari","10 hari","15 hari","40 hari"],answer:2,explanation:"Pekerja berlipat dua, waktu menjadi setengah: 20 ÷ 2 = 10 hari."},
+{q:"Perhatikan deret: 3, 9, 27, 81, … Bilangan berikutnya adalah …",options:["108","162","189","243","324"],answer:3,explanation:"Setiap suku dikali 3: 81 × 3 = 243."},
+{q:"Seorang pedagang membeli 20 buku seharga Rp10.000 per buku, lalu menjual semuanya seharga Rp12.000 per buku. Keuntungan yang diperoleh adalah …",options:["Rp20.000","Rp30.000","Rp40.000","Rp50.000","Rp60.000"],answer:2,explanation:"Untung per buku Rp2.000 × 20 = Rp40.000."}
+],
+TKP: [
+{q:"Seorang warga datang ke kantor dengan marah karena pelayanannya lama. Sikap Anda yang paling tepat adalah …",options:["Mendengarkan keluhannya dengan tenang, meminta maaf, lalu menjelaskan dan membantu mempercepat prosesnya","Menyuruhnya menunggu tanpa penjelasan","Membalas dengan nada marah agar ia diam","Mengabaikannya dan melanjutkan pekerjaan lain","Menyalahkan bagian lain di depannya"],scores:[5,2,1,1,2],explanation:"Mendengarkan, meminta maaf, dan membantu menyelesaikan masalah adalah pelayanan publik yang baik."},
+{q:"Rekan satu tim Anda sering terlambat menyelesaikan tugas sehingga pekerjaan tim tertunda. Yang Anda lakukan adalah …",options:["Menanyakan kendalanya, menawarkan bantuan, dan mengingatkan tenggat bersama","Melaporkannya ke atasan tanpa berbicara dulu","Membiarkannya dan mengerjakan tugasnya diam-diam","Menyindirnya di depan tim","Menolak bekerja sama dengannya"],scores:[5,3,2,1,1],explanation:"Komunikasi, bantuan, dan pengingat tenggat menjaga kerja sama tim tanpa merusak hubungan."},
+{q:"Anda mengetahui ada rekan kerja yang menerima pemberian dari pihak yang dilayaninya. Tindakan yang paling tepat adalah …",options:["Melaporkannya melalui saluran resmi yang berlaku","Ikut meminta bagian dari pemberian itu","Menyebarkannya sebagai gosip ke rekan lain","Membiarkannya karena bukan urusan Anda","Menegurnya di depan banyak orang"],scores:[5,1,2,2,3],explanation:"Pelanggaran integritas dilaporkan melalui saluran resmi, bukan disebarkan sebagai gosip."},
+{q:"Atasan memberi tugas mendesak di luar jam kerja. Sikap Anda adalah …",options:["Menerima tugas itu, mengatur prioritas, dan menyelesaikannya sebaik mungkin","Menolak mentah-mentah tanpa alasan","Menerima tetapi tidak mengerjakannya","Mengeluh kepada rekan kerja sepanjang waktu","Meminta orang lain mengerjakannya tanpa izin atasan"],scores:[5,1,1,2,2],explanation:"Profesionalisme berarti menerima penugasan yang sah dan mengelolanya dengan prioritas yang jelas."},
+{q:"Di lingkungan kerja ada warga dari budaya yang berbeda dengan kebiasaan yang belum Anda kenal. Sikap Anda adalah …",options:["Menghormati kebiasaannya dan menyesuaikan cara berkomunikasi","Memaksanya mengikuti kebiasaan Anda","Mengejek kebiasaannya di depan orang lain","Menghindari berinteraksi dengannya","Menganggap kebiasaannya salah"],scores:[5,1,1,2,2],explanation:"Sosial budaya menuntut penghormatan terhadap keberagaman dan adaptasi yang sopan."},
+{q:"Seorang warga lanjut usia kesulitan memakai layanan daring kantor Anda. Yang Anda lakukan adalah …",options:["Membantunya langkah demi langkah dengan sabar sampai ia bisa","Menyuruhnya pulang dan datang lain hari","Membiarkannya mencoba sendiri tanpa panduan","Menyuruhnya meminta bantuan keluarganya saja","Mengatakan layanan daring memang sulit"],scores:[5,2,2,3,1],explanation:"Pelayanan yang ramah membantu warga yang kesulitan teknologi dengan sabar."},
+{q:"Terjadi perbedaan pendapat yang memanas di antara dua rekan satu tim Anda. Sikap Anda adalah …",options:["Menjadi penengah, mendengarkan kedua pihak, dan mencari jalan tengah","Memihak salah satu tanpa mendengar pihak lain","Membiarkan pertengkaran berlanjut","Menyebarkan masalah itu ke tim lain","Menghindari keduanya"],scores:[5,2,1,1,2],explanation:"Jejaring kerja yang baik membutuhkan mediasi yang adil dan mencari solusi bersama."},
+{q:"Dalam satu hari Anda menerima banyak permintaan layanan sekaligus. Cara Anda mengelolanya adalah …",options:["Menyusun prioritas berdasarkan urgensi dan aturan yang berlaku, lalu menyelesaikannya satu per satu","Mengerjakan yang paling mudah saja","Menunda semuanya sampai besok","Memilih hanya permintaan dari orang yang dikenal","Mengerjakan secara acak tanpa rencana"],scores:[5,2,1,1,1],explanation:"Profesionalisme berarti bekerja berdasarkan prioritas dan aturan, bukan asal pilih."},
+{q:"Seseorang mengkritik pelayanan kantor Anda di media sosial dengan bahasa yang kasar. Tanggapan Anda adalah …",options:["Menanggapi dengan sopan, menjelaskan, dan menindaklanjuti keluhannya","Membalas dengan bahasa kasar juga","Menghapus kritik itu tanpa penjelasan","Mengabaikan dan berharap hilang sendiri","Menyalahkan warga itu di depan umum"],scores:[5,1,2,2,1],explanation:"Kritik ditanggapi sopan dengan penjelasan dan tindak lanjut, menjaga citra pelayanan publik."},
+{q:"Anda menemukan dompet warga tertinggal di ruang tunggu kantor. Tindakan Anda adalah …",options:["Menyerahkannya kepada petugas / bagian yang berwenang agar dikembalikan","Menyimpannya untuk diri sendiri","Membiarkannya tergeletak","Membuka dan memakai isinya","Memberikannya kepada orang yang tidak berwenang"],scores:[5,1,1,1,2],explanation:"Integritas berarti mengamankan barang temuan dan menyerahkannya kepada pihak yang berwenang."}
+]
+};
+
+const MINI = { TWK: 25, TIU: 25, TKP: 37 };
+let currentMateri = null, currentIdx = 0, answers = [], timerId = null, remaining = 0, timerOn = false;
+
+function show(id){ ["home","practice","result"].forEach(s=>document.getElementById(s).classList.toggle("hidden", s!==id)); }
+function startSession(materi){
+  currentMateri = materi; currentIdx = 0;
+  answers = new Array(QUESTIONS[materi].length).fill(null);
+  timerOn = document.getElementById("useTimer").checked;
+  document.getElementById("practiceTitle").textContent = "Latihan " + materi + " — " + QUESTIONS[materi].length + " soal";
+  document.getElementById("practiceSub").textContent = materi==="TKP" ? "Setiap pilihan berbobot 1–5." : "Jawaban benar = 5, salah / kosong = 0.";
+  stopTimer();
+  const tb = document.getElementById("timerBox");
+  if(timerOn){ remaining = 30*60; tb.className = "timer"; updateTimer(); timerId = setInterval(()=>{ remaining--; updateTimer(); if(remaining<=0){ stopTimer(); finishSession(true); } }, 1000); }
+  else { tb.className = "timer off"; tb.textContent = "Tanpa timer"; }
+  show("practice"); renderQ();
+}
+function updateTimer(){ const m = Math.floor(remaining/60), s = remaining%60; document.getElementById("timerBox").textContent = "Sisa waktu " + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0"); }
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+function renderQ(){
+  const list = QUESTIONS[currentMateri], q = list[currentIdx];
+  document.getElementById("qText").textContent = (currentIdx+1) + ". " + q.q;
+  document.getElementById("progressBar").style.width = ((currentIdx+1)/list.length*100) + "%";
+  const nums = document.getElementById("qnums"); nums.innerHTML = "";
+  list.forEach((_,i)=>{ const b=document.createElement("button"); b.className="qnum"+(answers[i]!==null?" answered":"")+(i===currentIdx?" current":""); b.textContent=i+1; b.onclick=()=>{ currentIdx=i; renderQ(); }; nums.appendChild(b); });
+  const box = document.getElementById("options"); box.innerHTML = "";
+  q.options.forEach((opt,i)=>{
+    const b=document.createElement("button"); b.className="opt"+(answers[currentIdx]===i?" selected":"");
+    b.textContent = String.fromCharCode(65+i) + ". " + opt;
+    b.onclick=()=>{ answers[currentIdx]=i; renderQ(); };
+    box.appendChild(b);
+  });
+}
+function prevQ(){ if(currentIdx>0){ currentIdx--; renderQ(); } }
+function nextQ(){ if(currentIdx < QUESTIONS[currentMateri].length-1){ currentIdx++; renderQ(); } }
+function scoreOf(materi, q, sel){
+  if(sel===null) return 0;
+  if(materi==="TKP") return q.scores[sel];
+  return sel===q.answer ? 5 : 0;
+}
+function finishSession(auto){
+  stopTimer();
+  const list = QUESTIONS[currentMateri];
+  let score=0, correct=0;
+  list.forEach((q,i)=>{ const s=scoreOf(currentMateri,q,answers[i]); score+=s; if(currentMateri!=="TKP" && answers[i]===q.answer) correct++; });
+  const max = list.length*5, mini = MINI[currentMateri];
+  document.getElementById("resultMateri").textContent = currentMateri;
+  document.getElementById("resultSummary").textContent = (auto?"Waktu habis — jawaban otomatis dikumpulkan. ":"") + "Skor Anda: " + score + " dari " + max + (currentMateri!=="TKP" ? " (" + correct + " benar dari " + list.length + " soal)" : "") + ".";
+  document.getElementById("scoreFill").style.width = (score/max*100) + "%";
+  document.getElementById("resultVerdict").innerHTML = score>=mini
+    ? '<span class="badge">Di atas patokan mini (&ge; '+mini+')</span> Bagus — lanjutkan latihan untuk materi lain.'
+    : '<span class="badge low">Di bawah patokan mini (&lt; '+mini+')</span> Perlu banyak latihan lagi di materi ini, terutama dari pembahasan di bawah.';
+  const rev = document.getElementById("reviewList"); rev.innerHTML = "";
+  list.forEach((q,i)=>{
+    const sel = answers[i], s = scoreOf(currentMateri,q,sel);
+    const div = document.createElement("div"); div.className="review";
+    let html = "<p><strong>"+(i+1)+". "+q.q+"</strong></p>";
+    if(currentMateri==="TKP"){
+      html += "<p>Jawaban Anda: " + (sel===null?"<em>Tidak dijawab</em>":String.fromCharCode(65+sel)+". "+q.options[sel]+" (skor "+s+")") + "</p>";
+      const best = q.scores.indexOf(5);
+      html += "<p>Jawaban paling tepat: <strong>"+String.fromCharCode(65+best)+". "+q.options[best]+" (skor 5)</strong></p>";
+    } else {
+      html += "<p>Jawaban Anda: " + (sel===null?"<em>Tidak dijawab</em>":String.fromCharCode(65+sel)+". "+q.options[sel]) + " — " + (sel===q.answer?"<strong>Benar (5)</strong>":"<strong>Salah (0)</strong>") + "</p>";
+      html += "<p>Kunci jawaban: <strong>"+String.fromCharCode(65+q.answer)+". "+q.options[q.answer]+"</strong></p>";
+    }
+    html += "<p>Pembahasan: "+q.explanation+"</p>";
+    div.innerHTML = html; rev.appendChild(div);
+  });
+  show("result"); window.scrollTo(0,0);
+}
+function retrySession(){ startSession(currentMateri); }
+function backHome(){ stopTimer(); show("home"); }
+</script>
+</body>
+</html>
