@@ -6,16 +6,18 @@
 <title>Simulasi CPNS — Latihan TWK, TIU, TKP</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6fb; color: #1f2937; line-height: 1.6; }
-  header { background: #1e3a8a; color: #fff; padding: 28px 16px; text-align: center; }
-  header h1 { margin: 0 0 6px; font-size: 1.7rem; }
-  header p { margin: 0; opacity: .92; }
-  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  html, body { overflow-x: clip; max-width: 100%; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6fb; color: #1f2937; line-height: 1.6; font-size: 16px; overflow-wrap: break-word; }
+  header { background: #1e3a8a; color: #fff; padding: 24px 16px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: clamp(1.45rem, 6vw, 1.7rem); line-height: 1.25; }
+  header p { margin: 0; opacity: .92; font-size: clamp(.95rem, 3.8vw, 1rem); }
+  main { max-width: 860px; width: 100%; margin: 0 auto; padding: 16px; }
   .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px; margin: 14px 0; }
-  h2 { margin-top: 0; color: #1e3a8a; }
-  h3 { color: #1e3a8a; }
-  table { width: 100%; border-collapse: collapse; margin: 10px 0; }
-  th, td { border: 1px solid #d1d5db; padding: 8px; text-align: left; font-size: .95rem; }
+  h2 { margin-top: 0; color: #1e3a8a; font-size: clamp(1.2rem, 5vw, 1.5rem); line-height: 1.3; }
+  h3 { color: #1e3a8a; font-size: clamp(1.05rem, 4.2vw, 1.25rem); line-height: 1.35; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px -4px; padding: 0 4px; }
+  table { width: 100%; min-width: 560px; border-collapse: collapse; margin: 10px 0; }
+  th, td { border: 1px solid #d1d5db; padding: 10px 8px; text-align: left; font-size: .95rem; }
   th { background: #eff6ff; }
   .note { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px; font-size: .95rem; }
   .warn { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 8px; padding: 12px; font-size: .95rem; }
@@ -23,37 +25,70 @@
   @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
   .materi { border: 1px solid #dbeafe; border-radius: 12px; padding: 16px; background: #fff; }
   .materi h3 { margin-top: 0; }
-  button { cursor: pointer; border: none; border-radius: 8px; padding: 11px 16px; font-size: 1rem; }
-  .btn-primary { background: #1e3a8a; color: #fff; width: 100%; margin-top: 8px; }
+  button { cursor: pointer; border: none; border-radius: 10px; padding: 12px 16px; font-size: 1rem; min-height: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .btn-primary { background: #1e3a8a; color: #fff; width: 100%; margin-top: 8px; min-height: 48px; padding: 14px 16px; font-weight: 600; }
   .btn-primary:hover { background: #1d4ed8; }
   .btn-secondary { background: #e5e7eb; color: #111827; }
   .btn-secondary:hover { background: #d1d5db; }
   .btn-ghost { background: transparent; color: #1e3a8a; border: 1px solid #93c5fd; }
   .hidden { display: none; }
   .topbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
-  .timer { font-weight: 700; font-size: 1.2rem; color: #b91c1c; }
+  #practice .topbar { position: sticky; top: 0; z-index: 30; background: #fff; margin: 0 -2px; padding: 12px 2px 10px; border-bottom: 1px solid #e5e7eb; }
+  .timer { font-weight: 700; font-size: clamp(1.05rem, 4vw, 1.2rem); color: #b91c1c; white-space: nowrap; }
   .timer.off { color: #6b7280; font-weight: 600; font-size: 1rem; }
   .progress { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin: 10px 0; }
   .progress > div { height: 100%; background: #1e3a8a; width: 0%; }
-  .opt { display: block; width: 100%; text-align: left; background: #f9fafb; border: 2px solid #d1d5db; color: #111827; padding: 12px; margin: 8px 0; border-radius: 10px; }
+  .opt { display: block; width: 100%; text-align: left; background: #f9fafb; border: 2px solid #d1d5db; color: #111827; padding: 14px 16px; min-height: 48px; margin: 8px 0; border-radius: 10px; font-size: 1rem; line-height: 1.5; overflow-wrap: break-word; }
   .opt:hover { border-color: #60a5fa; }
   .opt.selected { background: #dbeafe; border-color: #1e3a8a; }
   .opt.correct { background: #dcfce7; border-color: #16a34a; }
   .opt.wrong { background: #fee2e2; border-color: #dc2626; }
   .navrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-  .navrow button { flex: 1; min-width: 110px; }
-  .qnums { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-  .qnum { width: 38px; height: 38px; padding: 0; border-radius: 8px; background: #fff; border: 1px solid #9ca3af; color: #111827; }
+  .navrow button { flex: 1; min-width: 110px; min-height: 48px; }
+  #practice .card { padding-bottom: 24px; }
+  #practice .navrow { position: sticky; bottom: 0; z-index: 30; background: #fff; margin: 14px -4px 0; padding: 12px 4px 6px; border-top: 1px solid #e5e7eb; box-shadow: 0 -4px 12px rgba(15, 23, 42, .06); }
+  .qnums { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .qnum { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border-radius: 8px; background: #fff; border: 1px solid #9ca3af; color: #111827; font-size: 1rem; }
   .qnum.answered { background: #dbeafe; border-color: #1e3a8a; }
   .qnum.current { background: #1e3a8a; color: #fff; }
   .scorebar { height: 14px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin: 6px 0 12px; }
   .scorebar > div { height: 100%; background: #16a34a; }
-  .review { border-top: 1px solid #e5e7eb; padding: 14px 0; }
+  .review { border-top: 1px solid #e5e7eb; padding: 14px 0; overflow-wrap: break-word; }
   .review p { margin: 6px 0; }
   .badge { display: inline-block; background: #dcfce7; color: #166534; border-radius: 999px; padding: 2px 10px; font-size: .85rem; font-weight: 700; }
   .badge.low { background: #fee2e2; color: #991b1b; }
-  label.check { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
-  footer { text-align: center; color: #6b7280; font-size: .9rem; padding: 20px 10px 30px; }
+  label.check { display: flex; gap: 10px; align-items: center; margin: 10px 0; min-height: 48px; cursor: pointer; font-size: 1rem; }
+  label.check input { width: 22px; height: 22px; min-width: 22px; min-height: 22px; accent-color: #1e3a8a; cursor: pointer; }
+  footer { text-align: center; color: #6b7280; font-size: .9rem; padding: 20px 10px 34px; }
+  @media (max-width: 640px) {
+    main { padding: 12px; }
+    header { padding: 20px 12px; }
+    .card { padding: 16px 14px; margin: 12px 0; border-radius: 10px; }
+    .grid { gap: 10px; }
+    .materi { padding: 14px; }
+    .navrow { gap: 8px; }
+    .navrow button { min-width: 0; }
+    #practice .navrow .btn-primary { flex: 1 1 100%; margin-top: 0; }
+    .qnums { gap: 8px; }
+    .note, .warn { padding: 12px 14px; }
+  }
+  @media (max-width: 480px) {
+    main { padding: 10px; }
+    header { padding: 18px 10px; }
+    header h1 { font-size: 1.45rem; }
+    .card { padding: 14px 12px; margin: 10px 0; }
+    .qnum { width: 44px; height: 44px; font-size: .95rem; }
+    .qnums { gap: 6px; }
+    .topbar { gap: 6px; }
+    #practice .topbar { padding: 10px 2px 8px; }
+    .timer { font-size: 1.05rem; }
+    table { min-width: 520px; }
+    th, td { padding: 8px 6px; font-size: .9rem; }
+    .opt { padding: 14px; }
+    .navrow button { font-size: .95rem; padding: 12px 10px; }
+    .btn-primary { padding: 14px 12px; }
+    .review { padding: 12px 0; }
+  }
 </style>
 </head>
 <body>
@@ -68,6 +103,7 @@
   <div class="card">
     <h2>Format SKD CPNS 2026</h2>
     <p>Acuan: <strong>KepmenPANRB Nomor 674 Tahun 2026</strong>. Seleksi Kompetensi Dasar (SKD) memakai sistem CAT BKN.</p>
+    <div class="table-wrap">
     <table>
       <tr><th>Materi</th><th>Jumlah Soal</th><th>Nilai Maksimal</th><th>Passing Grade (Formasi Umum)</th></tr>
       <tr><td>Tes Wawasan Kebangsaan (TWK)</td><td>30 soal</td><td>150</td><td>65</td></tr>
@@ -75,6 +111,7 @@
       <tr><td>Tes Karakteristik Pribadi (TKP)</td><td>45 soal</td><td>225</td><td>166</td></tr>
       <tr><td><strong>Total</strong></td><td><strong>110 soal</strong></td><td><strong>550</strong></td><td><strong>—</strong></td></tr>
     </table>
+    </div>
     <p><strong>Waktu pengerjaan:</strong> 100 menit untuk peserta umum.</p>
     <p><strong>Penilaian:</strong> TWK dan TIU — jawaban benar = 5, salah / kosong = 0. TKP — setiap pilihan jawaban berbobot 1 sampai 5.</p>
     <div class="note">Soal-soal di aplikasi ini adalah <strong>soal latihan orisinal</strong> dengan pola yang sama, <strong>bukan soal resmi BKN</strong>. Cocok untuk latihan dan pengenalan format ujian.</div>
