@@ -15,10 +15,11 @@
   .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px; margin: 14px 0; }
   h2 { margin-top: 0; color: #1e3a8a; font-size: clamp(1.2rem, 5vw, 1.5rem); line-height: 1.3; }
   h3 { color: #1e3a8a; font-size: clamp(1.05rem, 4.2vw, 1.25rem); line-height: 1.35; }
-  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px -4px; padding: 0 4px; }
-  table { width: 100%; min-width: 560px; border-collapse: collapse; margin: 10px 0; }
-  th, td { border: 1px solid #d1d5db; padding: 10px 8px; text-align: left; font-size: .95rem; }
-  th { background: #eff6ff; }
+  .fmt { display: grid; gap: 10px; margin: 12px 0; }
+  .fmt-row { border: 1px solid #dbeafe; border-radius: 10px; padding: 12px 14px; background: #f8fbff; min-width: 0; }
+  .fmt-name { font-weight: 700; color: #1e3a8a; margin-bottom: 6px; }
+  .fmt-stats { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .95rem; }
+  .fmt-total { background: #eff6ff; }
   .note { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px; font-size: .95rem; }
   .warn { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 8px; padding: 12px; font-size: .95rem; }
   .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -82,8 +83,8 @@
     .topbar { gap: 6px; }
     #practice .topbar { padding: 10px 2px 8px; }
     .timer { font-size: 1.05rem; }
-    table { min-width: 520px; }
-    th, td { padding: 8px 6px; font-size: .9rem; }
+    .fmt-row { padding: 12px; }
+    .fmt-stats { font-size: .92rem; }
     .opt { padding: 14px; }
     .navrow button { font-size: .95rem; padding: 12px 10px; }
     .btn-primary { padding: 14px 12px; }
@@ -103,14 +104,23 @@
   <div class="card">
     <h2>Format SKD CPNS 2026</h2>
     <p>Acuan: <strong>KepmenPANRB Nomor 674 Tahun 2026</strong>. Seleksi Kompetensi Dasar (SKD) memakai sistem CAT BKN.</p>
-    <div class="table-wrap">
-    <table>
-      <tr><th>Materi</th><th>Jumlah Soal</th><th>Nilai Maksimal</th><th>Passing Grade (Formasi Umum)</th></tr>
-      <tr><td>Tes Wawasan Kebangsaan (TWK)</td><td>30 soal</td><td>150</td><td>65</td></tr>
-      <tr><td>Tes Intelegensia Umum (TIU)</td><td>35 soal</td><td>175</td><td>80</td></tr>
-      <tr><td>Tes Karakteristik Pribadi (TKP)</td><td>45 soal</td><td>225</td><td>166</td></tr>
-      <tr><td><strong>Total</strong></td><td><strong>110 soal</strong></td><td><strong>550</strong></td><td><strong>—</strong></td></tr>
-    </table>
+    <div class="fmt">
+      <div class="fmt-row">
+        <div class="fmt-name">Tes Wawasan Kebangsaan (TWK)</div>
+        <div class="fmt-stats"><span><strong>30</strong> soal</span><span>Nilai maks. <strong>150</strong></span><span>Passing grade <strong>65</strong></span></div>
+      </div>
+      <div class="fmt-row">
+        <div class="fmt-name">Tes Intelegensia Umum (TIU)</div>
+        <div class="fmt-stats"><span><strong>35</strong> soal</span><span>Nilai maks. <strong>175</strong></span><span>Passing grade <strong>80</strong></span></div>
+      </div>
+      <div class="fmt-row">
+        <div class="fmt-name">Tes Karakteristik Pribadi (TKP)</div>
+        <div class="fmt-stats"><span><strong>45</strong> soal</span><span>Nilai maks. <strong>225</strong></span><span>Passing grade <strong>166</strong></span></div>
+      </div>
+      <div class="fmt-row fmt-total">
+        <div class="fmt-name">Total</div>
+        <div class="fmt-stats"><span><strong>110</strong> soal</span><span>Nilai maks. <strong>550</strong></span><span>Waktu <strong>100 menit</strong></span></div>
+      </div>
     </div>
     <p><strong>Waktu pengerjaan:</strong> 100 menit untuk peserta umum.</p>
     <p><strong>Penilaian:</strong> TWK dan TIU — jawaban benar = 5, salah / kosong = 0. TKP — setiap pilihan jawaban berbobot 1 sampai 5.</p>
